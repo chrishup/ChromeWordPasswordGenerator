@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Password Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Word Password Generator</h1>
+        
+        <div class="settings">
+            <div class="setting-group">
+                <label for="wordCount">Number of Words:</label>
+                <div class="input-group">
+                    <input type="range" id="wordCount" min="2" max="8" value="2" class="slider">
+                    <span class="value-display" id="wordCountDisplay">2</span>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="wordLength">Word Length:</label>
+                <div class="input-group">
+                    <input type="range" id="wordLength" min="3" max="10" value="5" class="slider">
+                    <span class="value-display" id="wordLengthDisplay">5</span>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="language">Language:</label>
+                <select id="language" class="language-select">
+                    <option value="en">English</option>
+                    <option value="es">Spanish (Español)</option>
+                    <option value="it">Italian (Italiano)</option>
+                    <option value="de">German (Deutsch)</option>
+                    <option value="fr">French (Français)</option>
+                    <option value="zh">Chinese (中文)</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeNumbers" checked>
+                    <span>Include Numbers</span>
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="includeSymbols" checked>
+                    <span>Include Symbols</span>
+                </label>
+            </div>
+        </div>
+
+        <button id="generateBtn" class="generate-button">Generate Password</button>
+
+        <div class="output">
+            <div class="password-display" id="passwordDisplay">
+                <span id="passwordText">Click generate to create a password</span>
+            </div>
+            <div class="button-group">
+                <button id="copyBtn" class="copy-button" disabled>Copy to Clipboard</button>
+                <button id="autofillBtn" class="autofill-button" disabled title="Fill the password field on the current page">Auto-Fill</button>
+            </div>
+        </div>
+
+        <div class="password-strength" id="strengthIndicator" style="display: none;">
+            <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-text" id="strengthText"></span>
+        </div>
+        <div id="word-generator-note">
+            Random word generator courtesy of <a href="https://random-word-api.herokuapp.com/home" target="_blank">Random Word API</a>
+        </div>
+    </div>
+
+    <script src="passwordGenerator.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

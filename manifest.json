@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Word Password Generator",
+  "version": "1.0.0",
+  "description": "Generate memorable passwords using random words, numbers, and symbols",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Generate Password"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "images/icon-16.svg",
+    "48": "images/icon-48.svg",
+    "128": "images/icon-128.svg"
+  }
+}
